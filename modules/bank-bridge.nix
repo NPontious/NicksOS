@@ -1,18 +1,18 @@
-{ config, lib, pkgs, bank-alert-bridge, ... }:
+{ config, lib, pkgs, bank-bridge, ... }:
 
 let
-  cfg = config.mySystem.services.bank-alert-bridge;
+  cfg = config.mySystem.services.bank-bridge;
 in
 {
-  imports = [ bank-alert-bridge.nixosModules.default ];
+  imports = [ bank-bridge.nixosModules.default ];
 
-  options.mySystem.services.bank-alert-bridge = {
-    enable = lib.mkEnableOption "Bank Alert Bridge";
+  options.mySystem.services.bank-bridge = {
+    enable = lib.mkEnableOption "Bank Bridge";
 
     port = lib.mkOption {
       type = lib.types.port;
       default = 8088;
-      description = "Port to expose the Bank Alert Bridge API.";
+      description = "Port to expose the Bank Bridge API.";
     };
 
     environmentFile = lib.mkOption {
@@ -22,10 +22,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    services.bank-alert-bridge = {
+    services.bank-bridge = {
       enable = true;
       port = cfg.port;
-      dataDir = "/var/lib/bank-alert-bridge";
+      dataDir = "/var/lib/bank-bridge";
       environmentFile = cfg.environmentFile;
       imap.enable = true;
     };

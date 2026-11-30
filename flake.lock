@@ -20,23 +20,23 @@
         "type": "github"
       }
     },
-    "bank-alert-bridge": {
+    "bank-bridge": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795018154,
-        "narHash": "sha256-ZTPaOJMKDEYcRjpnXx9v68RR7HY/729JVxG+lXlctTI=",
+        "lastModified": 1795543940,
+        "narHash": "sha256-ip6Nx/Q3zFzs9gS4H9uwT9APAc+xxA567GaQNzURc5E=",
         "owner": "NPontious",
-        "repo": "bank-alert-bridge",
-        "rev": "eb8b562cb5d43757cbb2d6b6f7a7de5a5b8b6440",
+        "repo": "Bank-Bridge",
+        "rev": "7ec268e0ef39acac913567262195e77aee144753",
         "type": "github"
       },
       "original": {
         "owner": "NPontious",
-        "repo": "bank-alert-bridge",
+        "repo": "Bank-Bridge",
         "type": "github"
       }
     },
@@ -315,7 +315,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "bank-alert-bridge": "bank-alert-bridge",
+        "bank-bridge": "bank-bridge",
         "ha-fordpass": "ha-fordpass",
         "home-manager": "home-manager",
         "illogical-flake": "illogical-flake",

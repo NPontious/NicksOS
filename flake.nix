@@ -32,17 +32,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    bank-alert-bridge = {
-      url = "github:NPontious/bank-alert-bridge";
+    bank-bridge = {
+      url = "github:NPontious/Bank-Bridge";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, jovian, illogical-flake, home-manager, agenix, nix-flatpak, ha-fordpass, inkypi, inky-combo, bank-alert-bridge, ... }: {
+  outputs = { self, nixpkgs, jovian, illogical-flake, home-manager, agenix, nix-flatpak, ha-fordpass, inkypi, inky-combo, bank-bridge, ... }: {
     nixosConfigurations = {
       glacio = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit illogical-flake agenix nix-flatpak ha-fordpass inkypi inky-combo bank-alert-bridge; };
+        specialArgs = { inherit illogical-flake agenix nix-flatpak ha-fordpass inkypi inky-combo bank-bridge; };
         modules = [
           ./hosts/glacio/hardware-configuration.nix
           ./hosts/glacio/configuration.nix

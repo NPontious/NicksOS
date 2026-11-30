@@ -23,7 +23,7 @@
     ../../modules/penpot-generated.nix
     ../../modules/inkypi.nix
     ../../modules/freellmapi-generated.nix
-    ../../modules/bank-alert-bridge.nix
+    ../../modules/bank-bridge.nix
   ];
 
   systemd.targets.sleep.enable = false;
@@ -215,7 +215,7 @@
     home-assistant.enable = true;
     forgejo.enable = true;
     tandoor.enable = true;
-    bank-alert-bridge = {
+    bank-bridge = {
       enable = true;
       port = 8088;
       environmentFile = config.age.secrets."bank-alert-bridge-env".path;
@@ -347,8 +347,8 @@ HTTP_STATUS:%{http_code}" -X POST "http://$IP/api/rotate" 2>&1 || true)
   age.secrets."bank-alert-bridge-env" = {
     file = ../../secrets/bank-alert-bridge-env.age;
     mode = "0400";
-    owner = "bank-alert-bridge";
-    group = "bank-alert-bridge";
+    owner = "bank-bridge";
+    group = "bank-bridge";
   };
 
   age.secrets."dnsmasq-hosts" = {

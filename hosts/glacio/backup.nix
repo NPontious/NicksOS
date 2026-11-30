@@ -47,6 +47,7 @@ in
       "/var/lib/inkypi"
       "/var/lib/qbittorrent"
       "/var/lib/medialyze"
+      "/var/lib/bank-bridge"
       "/var/lib/docker/volumes/sure_app-storage"
       "/var/lib/docker/volumes/penpot_penpot_assets"
       "/var/lib/docker/volumes/freellmapi_freellmapi-data"
