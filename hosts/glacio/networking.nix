@@ -28,7 +28,11 @@
 
     firewall = {
       enable = true;
-      trustedInterfaces = [ "docker0" "br+" "enp4s0" "ap0" ];
+      trustedInterfaces = [ "docker0" "br+" "enp4s0" ];
+      interfaces.ap0 = {
+        allowedTCPPorts = [ 53 8085 ];
+        allowedUDPPorts = [ 53 67 ];
+      };
       extraCommands = ''
         iptables -A INPUT -i enp4s0 -p vrrp -j ACCEPT
         iptables -t mangle -A POSTROUTING -o wlp5s0 -j TTL --ttl-set 64
