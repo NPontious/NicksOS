@@ -48,6 +48,11 @@
     users.homeassistant = {
       passwordFile = config.age.secrets."nut-password".path;
       upsmon = "primary";
+      instcmds = [
+        "test.battery.start.quick"
+        "test.battery.start"
+        "test.battery.stop"
+      ];
     };
     upsmon.monitor.cyberpower = {
       system = "cyberpower@localhost";
