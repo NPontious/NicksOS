@@ -17,4 +17,3 @@ result-*
 
 # Local patches and uncommitted modules
 modules/patches/
-modules/sure-generated-new.nix
