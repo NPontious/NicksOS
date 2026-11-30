@@ -34,8 +34,6 @@
   boot.kernelPackages = pkgs.linuxPackages_6_12;
   boot.resumeDevice = "/dev/disk/by-uuid/c02199a3-33fe-4688-a447-299bcd69417c";
 
-  boot.kernelParams = [ "nokaslr" ];
-
   powerManagement.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
