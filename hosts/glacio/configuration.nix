@@ -21,6 +21,7 @@
     ../../modules/forgejo.nix
     ../../modules/tandoor.nix
     ../../modules/penpot-generated.nix
+    ../../modules/penpot-gemini
     ../../modules/inkypi.nix
     ../../modules/freellmapi-generated.nix
     ../../modules/bank-bridge.nix

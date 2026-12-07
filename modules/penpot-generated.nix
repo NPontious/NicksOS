@@ -2,6 +2,9 @@
 
 { config, pkgs, lib, ... }:
 
+let
+  publicUri = "https://glacio.tail4a2d4d.ts.net:9001";
+in
 {
   # Runtime
   virtualisation.docker = {
@@ -22,7 +25,7 @@
       "PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE" = "367001600";
       "PENPOT_OBJECTS_STORAGE_BACKEND" = "fs";
       "PENPOT_OBJECTS_STORAGE_FS_DIRECTORY" = "/opt/data/assets";
-      "PENPOT_PUBLIC_URI" = "https://glacio:9001";
+      "PENPOT_PUBLIC_URI" = publicUri;
       "PENPOT_REDIS_URI" = "redis://penpot-valkey/0";
       "PENPOT_SMTP_DEFAULT_FROM" = "no-reply@example.com";
       "PENPOT_SMTP_DEFAULT_REPLY_TO" = "no-reply@example.com";
@@ -82,7 +85,7 @@
     image = "penpotapp/exporter:latest";
     environment = {
       "PENPOT_INTERNAL_URI" = "http://penpot-frontend:8080";
-      "PENPOT_PUBLIC_URI" = "https://glacio:9001";
+      "PENPOT_PUBLIC_URI" = publicUri;
       "PENPOT_REDIS_URI" = "redis://penpot-valkey/0";
     };
     environmentFiles = [
@@ -129,7 +132,7 @@
       "PENPOT_FLAGS" = "disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies enable-mcp disable-admin-console";
       "PENPOT_HTTP_SERVER_MAX_BODY_SIZE" = "367001600";
       "PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE" = "367001600";
-      "PENPOT_PUBLIC_URI" = "https://glacio:9001";
+      "PENPOT_PUBLIC_URI" = publicUri;
     };
     volumes = [
       "penpot_penpot_assets:/opt/data/assets:rw"

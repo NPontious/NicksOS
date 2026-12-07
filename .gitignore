@@ -17,3 +17,4 @@ result-*
 
 # Local patches and uncommitted modules
 modules/patches/
+__pycache__/
