@@ -96,7 +96,10 @@
   };
   mySystem.flatpak.enable = true;
   mySystem.hardware.nvidia.enable = true;
-  mySystem.services.ollama.enable = true;
+  mySystem.services.ollama = {
+    enable = true;
+    openWebui.enable = false;
+  };
   mySystem.buildServer.enable = true;
 
   system.stateVersion = "25.11";

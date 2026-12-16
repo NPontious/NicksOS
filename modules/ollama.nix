@@ -1,9 +1,22 @@
 { config, lib, pkgs, ... }:
 
+let
+  cfg = config.mySystem.services.ollama;
+in
 {
-  options.mySystem.services.ollama.enable = lib.mkEnableOption "Ollama and Open-WebUI";
+  options.mySystem.services.ollama = {
+    enable = lib.mkEnableOption "Ollama";
 
-  config = lib.mkIf config.mySystem.services.ollama.enable {
+    openWebui = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to enable Open-WebUI alongside Ollama.";
+      };
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
     services.ollama = {
       enable = true;
       host = "0.0.0.0";
@@ -26,16 +39,16 @@
       ];
     };
 
-    services.open-webui = {
+    services.open-webui = lib.mkIf cfg.openWebui.enable {
       enable = true;
       host = "0.0.0.0";
-      port = 8080; 
+      port = 8080;
       environment = {
         OLLAMA_BASE_URL = "http://127.0.0.1:11434";
       };
     };
 
-    nixpkgs.overlays = [
+    nixpkgs.overlays = lib.mkIf cfg.openWebui.enable [
       (final: prev: {
         pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
           (pyFinal: pyPrev: {
