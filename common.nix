@@ -106,6 +106,14 @@ in
       '';
     };
 
+    programs.nano = {
+      enable = true;
+      nanorc = ''
+        bind M-Up "{cut}{up}{paste}{up}" main
+        bind M-Down "{cut}{down}{paste}{up}" main
+      '';
+    };
+
     # Pinned: NFS between glacio and desolo compares numeric IDs.
     users.groups.${config.mySystem.mediaGroup}.gid = 983;
 
