@@ -2,7 +2,10 @@
 
 { config, pkgs, lib, ... }:
 
-{
+let
+  dbImage = "pgvector/pgvector:pg18-trixie";
+  dbVolume = "sure_postgres18-data";
+in {
   # Runtime
   virtualisation.docker = {
     enable = true;
@@ -12,7 +15,7 @@
 
   # Containers
   virtualisation.oci-containers.containers."sure-db" = {
-    image = "pgvector/pgvector:pg16-trixie";
+    image = dbImage;
     environment = {
       "POSTGRES_DB" = "sure_production";
       "POSTGRES_USER" = "sure_user";
@@ -21,7 +24,7 @@
       config.age.secrets."postgres-password".path
     ];
     volumes = [
-      "sure_postgres-data:/var/lib/postgresql/data:rw"
+      "${dbVolume}:/var/lib/postgresql:rw"
     ];
     log-driver = "journald";
     extraOptions = [
@@ -42,11 +45,11 @@
     };
     after = [
       "docker-network-sure_sure_net.service"
-      "docker-volume-sure_postgres-data.service"
+      "docker-volume-${dbVolume}.service"
     ];
     requires = [
       "docker-network-sure_sure_net.service"
-      "docker-volume-sure_postgres-data.service"
+      "docker-volume-${dbVolume}.service"
     ];
     partOf = [
       "docker-compose-sure-root.target"
@@ -255,7 +258,7 @@
     partOf = [ "docker-compose-sure-root.target" ];
     wantedBy = [ "docker-compose-sure-root.target" ];
   };
-  systemd.services."docker-volume-sure_postgres-data" = {
+  systemd.services."docker-volume-${dbVolume}" = {
     path = [ pkgs.docker ];
     serviceConfig = {
       Type = "oneshot";
@@ -264,7 +267,16 @@
     after = [ "docker.service" "docker.socket" ];
     wants = [ "docker.service" "docker.socket" ];
     script = ''
-      docker volume inspect sure_postgres-data || docker volume create sure_postgres-data
+      # On glacio, only start PG18 after the PG16 dump has been restored.
+      # A fresh installation without either volume can initialize normally.
+      if docker volume inspect sure_postgres-data >/dev/null 2>&1; then
+        docker volume inspect ${dbVolume} >/dev/null
+        docker run --rm --network none --mount type=volume,src=${dbVolume},dst=/pgdata,readonly \
+          --entrypoint sh ${dbImage} -ec \
+          'test "$(cat /pgdata/18/docker/PG_VERSION)" = 18 && test ! -e /pgdata/.sure-upgrade-incomplete'
+      else
+        docker volume inspect ${dbVolume} >/dev/null 2>&1 || docker volume create ${dbVolume}
+      fi
     '';
     partOf = [ "docker-compose-sure-root.target" ];
     wantedBy = [ "docker-compose-sure-root.target" ];
