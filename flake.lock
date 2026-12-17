@@ -145,11 +145,11 @@
         "split-monitor-workspaces": "split-monitor-workspaces"
       },
       "locked": {
-        "lastModified": 1797549377,
-        "narHash": "sha256-8f3mrJUn3o2cnv1+D+Wv5ZBlzMuo2kA+H5+J+91eGFo=",
+        "lastModified": 1797550924,
+        "narHash": "sha256-jgDv8Q83kydBRpF96CjONk2iw3+G+XU+eOXUsr8FIwM=",
         "owner": "npontious",
         "repo": "illogical-flake",
-        "rev": "ee0b52dbda90137969dca0a5bf8eba2cb7f4e403",
+        "rev": "3a0abfd6e96bbe08d776894bb91ba9aa3492352b",
         "type": "github"
       },
       "original": {
