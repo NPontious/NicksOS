@@ -7,6 +7,16 @@ in
   options.mySystem.illogical = {
     enableShell = lib.mkEnableOption "headless shell";
     enableDesktop = lib.mkEnableOption "desktop environment";
+    enablePhoneLinkExtras = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Install ffmpeg, sshfs, and android-tools on desktop hosts for ii-tools.";
+    };
+    enablePhoneWebcam = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Load v4l2loopback virtual camera on desktop hosts for phone webcam.";
+    };
     scale = lib.mkOption {
       type = lib.types.nullOr (lib.types.either lib.types.int lib.types.float);
       default = null;
@@ -101,6 +111,22 @@ in
           extraConfigLua = cfg.extraConfigLua;
         };
       };
+    })
+
+    (lib.mkIf (cfg.enableDesktop && cfg.enablePhoneLinkExtras) {
+      environment.systemPackages = with pkgs; [
+        ffmpeg
+        sshfs
+        android-tools
+      ];
+    })
+
+    (lib.mkIf (cfg.enableDesktop && cfg.enablePhoneWebcam) {
+      boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+      boot.kernelModules = [ "v4l2loopback" ];
+      boot.extraModprobeConfig = ''
+        options v4l2loopback devices=1 video_nr=10 card_label="ii-tools-camera" exclusive_caps=1
+      '';
     })
   ];
 }
