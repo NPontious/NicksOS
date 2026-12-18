@@ -43,11 +43,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797549300,
-        "narHash": "sha256-9IFhwBUZescZtKekzhhTMVN1MNCocpgQPXMcpjAXELo=",
+        "lastModified": 1797557451,
+        "narHash": "sha256-igocatw/+WFnVJlqbigm+zAqrrIhPqF6mE+YWxXDIUY=",
         "ref": "refs/heads/main",
-        "rev": "43264014260c4c2912bdfe143f76c2d6ef98ea4f",
-        "revCount": 6449,
+        "rev": "595a5ecc5c4aae5f4322e0383bac984a5ccf7dc7",
+        "revCount": 6452,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/npontious/dots-hyprland.git"
@@ -145,11 +145,11 @@
         "split-monitor-workspaces": "split-monitor-workspaces"
       },
       "locked": {
-        "lastModified": 1797550924,
-        "narHash": "sha256-jgDv8Q83kydBRpF96CjONk2iw3+G+XU+eOXUsr8FIwM=",
+        "lastModified": 1797557518,
+        "narHash": "sha256-/dH2fUj9nqXf31r9aq/rU9mmM4Tn6a2s1K3hTqNH+c8=",
         "owner": "npontious",
         "repo": "illogical-flake",
-        "rev": "3a0abfd6e96bbe08d776894bb91ba9aa3492352b",
+        "rev": "db8e028db6eba6a4fc262d3ef35df541d2939ef8",
         "type": "github"
       },
       "original": {
