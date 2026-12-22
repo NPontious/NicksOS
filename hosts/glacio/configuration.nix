@@ -15,7 +15,7 @@
     ../../modules/sure-generated.nix
     ../../modules/swiparr-generated.nix
     ../../modules/arr.nix
-    ../../modules/ollama.nix
+    ../../modules/llama-cpp.nix
     ../../modules/flatpak.nix
     ../../modules/home-assistant.nix
     ../../modules/forgejo.nix
@@ -223,7 +223,15 @@
     };
     paperless.enable = true;
     arr.enable = true;
-    ollama.enable = true;
+    llama-cpp = {
+      enable = true;
+      extraSettings = {
+        n-gpu-layers = 99;
+        cpu-moe = true;
+        ctx-size = 8192;
+        cache-reuse = 256;
+      };
+    };
     medialyze = {
       enable = true;
       mediaDir = "/mnt/desolo-media";

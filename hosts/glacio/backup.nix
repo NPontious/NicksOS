@@ -43,7 +43,6 @@ in
       "/var/lib/private/prowlarr"
       "/var/lib/jellyfin"
       "/var/lib/tandoor-recipes"
-      "/var/lib/private/open-webui"
       "/var/lib/inkypi"
       "/var/lib/qbittorrent"
       "/var/lib/medialyze"

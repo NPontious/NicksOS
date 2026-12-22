@@ -30,7 +30,6 @@ in
         "steam_online"
         "tailscale"
         "qbittorrent"
-        "ollama"
         "immich"
         "paperless_ngx"
         "google"

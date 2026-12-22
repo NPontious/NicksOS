@@ -7,7 +7,7 @@
     ../../modules/illogical.nix
     ../../modules/nvidia.nix
     ../../modules/flatpak.nix
-    ../../modules/ollama.nix
+    ../../modules/llama-cpp.nix
     ../../common.nix
   ];
 
@@ -112,9 +112,13 @@
   };
   mySystem.flatpak.enable = true;
   mySystem.hardware.nvidia.enable = true;
-  mySystem.services.ollama = {
+  mySystem.services.llama-cpp = {
     enable = true;
-    openWebui.enable = false;
+    extraSettings = {
+      n-gpu-layers = 99;
+      cpu-moe = true;
+      ctx-size = 32768;
+    };
   };
   mySystem.buildServer.enable = true;
 
