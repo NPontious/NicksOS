@@ -113,6 +113,22 @@
     ];
   };
 
+  fileSystems."/mnt/models" = {
+    device = "192.168.100.52:/mnt/models";
+    fsType = "nfs";
+    options = [
+      "ro"
+      "nfsvers=4.2"
+      "x-systemd.automount"
+      "noauto"
+      "x-systemd.idle-timeout=600"
+      "nofail"
+      "soft"
+      "timeo=30"
+      "retrans=2"
+    ];
+  };
+
   jovian.steam = {
     enable = true;
     autoStart = true;

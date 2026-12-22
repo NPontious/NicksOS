@@ -33,18 +33,35 @@
     options = [ "defaults" "nofail" ];
   };
 
-  fileSystems."/mnt/roms" = {
+  fileSystems."/mnt/roms-disk" = {
     device = "/dev/disk/by-label/roms";
     fsType = "ext4";
     options = [ "defaults" "noatime" "nofail" ];
   };
 
+  fileSystems."/mnt/roms" = {
+    device = "/mnt/roms-disk/roms";
+    fsType = "none";
+    options = [ "bind" "nofail" ];
+    depends = [ "/mnt/roms-disk" ];
+  };
+
+  fileSystems."/mnt/models" = {
+    device = "/mnt/roms-disk/models";
+    fsType = "none";
+    options = [ "bind" "nofail" ];
+    depends = [ "/mnt/roms-disk" ];
+  };
+
   services.nfs.server.enable = true;
-  # Only glacio (its LAN address) mounts this. root_squash is the default:
+  # Only glacio (its LAN address) mounts /mnt/data. root_squash is the default:
   # the arr services write as their own users via the shared media group.
+  # Distinct fsid= values are required because /mnt/roms and /mnt/models are bind
+  # mounts of the same underlying ext4 filesystem.
   services.nfs.server.exports = ''
     /mnt/data 192.168.100.1(rw,sync,no_subtree_check)
-    /mnt/roms 192.168.100.0/24(rw,sync,no_subtree_check) 192.168.101.0/24(rw,sync,no_subtree_check) 100.64.0.0/10(rw,sync,no_subtree_check)
+    /mnt/roms 192.168.100.0/24(rw,sync,no_subtree_check,fsid=1) 192.168.101.0/24(rw,sync,no_subtree_check,fsid=1) 100.64.0.0/10(rw,sync,no_subtree_check,fsid=1)
+    /mnt/models 192.168.100.0/24(ro,sync,no_subtree_check,fsid=2) 192.168.101.0/24(ro,sync,no_subtree_check,fsid=2) 100.64.0.0/10(ro,sync,no_subtree_check,fsid=2)
   '';
   
   # firewall port for NFSv4
@@ -78,6 +95,17 @@
       };
       "roms" = {
         "path" = "/mnt/roms";
+        "browseable" = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+        "valid users" = "nicho, isa";
+        "hide unreadable" = "yes";
+        "force group" = config.mySystem.mediaGroup;
+        "create mask" = "0664";
+        "directory mask" = "2775";
+      };
+      "models" = {
+        "path" = "/mnt/models";
         "browseable" = "yes";
         "read only" = "no";
         "guest ok" = "no";

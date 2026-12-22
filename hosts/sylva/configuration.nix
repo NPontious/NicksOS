@@ -57,6 +57,22 @@
     ];
   };
 
+  fileSystems."/mnt/models" = {
+    device = "100.126.152.28:/mnt/models";
+    fsType = "nfs";
+    options = [
+      "ro"
+      "nfsvers=4.2"
+      "x-systemd.automount"
+      "noauto"
+      "x-systemd.idle-timeout=600"
+      "nofail"
+      "soft"
+      "timeo=30"
+      "retrans=2"
+    ];
+  };
+
   mySystem.illogical.enableShell = true;
   mySystem.illogical.enableDesktop = true;
   mySystem.illogical.scale = 1;
