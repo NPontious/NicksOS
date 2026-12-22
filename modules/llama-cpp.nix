@@ -39,7 +39,7 @@ in
         port = cfg.port;
         models-dir = cfg.modelsDir;
         models-max = 1;
-        no-mmap = true;
+        load-mode = "none";
         flash-attn = "on";
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
@@ -50,6 +50,10 @@ in
     systemd.services.llama-cpp = {
       wants = [ "network-online.target" ];
       after = [ "network-online.target" "mnt-models.automount" ];
+      environment = {
+        HOME = "/var/lib/llama-cpp";
+        XDG_CACHE_HOME = "/var/cache/llama-cpp";
+      };
       # Vulkan/AMD iGPU access requires render/video groups under DynamicUser.
       serviceConfig.SupplementaryGroups = lib.mkIf (!isNvidia) [ "render" "video" ];
     };
