@@ -68,6 +68,20 @@ in
 
       environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
 
+      # Workaround for nixpkgs wheel 0.48.0 missing `packaging` in pythonRelaxDepsHook
+      # for `format = "setuptools"` packages (which omit pythonRuntimeDepsCheckHook).
+      nixpkgs.overlays = [
+        (final: prev: {
+          pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+            (pyFinal: pyPrev: {
+              material-color-utilities = pyPrev.material-color-utilities.overridePythonAttrs (old: {
+                nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pyFinal.packaging ];
+              });
+            })
+          ];
+        })
+      ];
+
       home-manager.users.${config.mySystem.mainUser} = {
         imports = [ illogical-flake.homeManagerModules.default ];
         programs.illogical-impulse.enable = true;
