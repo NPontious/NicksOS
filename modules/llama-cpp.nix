@@ -3,6 +3,37 @@
 let
   cfg = config.mySystem.services.llama-cpp;
   isNvidia = config.mySystem.hardware.nvidia.enable or false;
+
+  # Work around nixpkgs llama-cpp-vulkan 1.2.0 failing when ggml-vulkan tries to
+  # FetchContent shaderc/glslang/spirv-tools/spirv-headers inside the sandbox.
+  llamaCppVulkan =
+    let
+      base = pkgs.llama-cpp-vulkan;
+      sourcesPath = "${base.src}/ggml/src/ggml-vulkan/cmake/shaderc/sources.json";
+      alreadyConfigured = lib.any (f: lib.hasInfix "GGML_VULKAN_SHADERC_SOURCE_DIR" (toString f)) (base.cmakeFlags or [ ]);
+    in
+    if !alreadyConfigured && builtins.pathExists sourcesPath then
+      let
+        sources = builtins.fromJSON (builtins.readFile sourcesPath);
+        fetchDep = name: pkgs.fetchurl {
+          inherit (sources.${name}) url sha256;
+          name = "${name}.tar.gz";
+        };
+        shadercSrc = pkgs.runCommand "llama-cpp-vk-shaderc-src" { } ''
+          mkdir -p $out/third_party/{glslang,spirv-tools,spirv-headers}
+          tar -xzf ${fetchDep "shaderc"} --strip-components=1 -C $out
+          tar -xzf ${fetchDep "glslang"} --strip-components=1 -C $out/third_party/glslang
+          tar -xzf ${fetchDep "spirv-tools"} --strip-components=1 -C $out/third_party/spirv-tools
+          tar -xzf ${fetchDep "spirv-headers"} --strip-components=1 -C $out/third_party/spirv-headers
+        '';
+      in
+      base.overrideAttrs (old: {
+        cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+          (lib.cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" "${shadercSrc}")
+        ];
+      })
+    else
+      base;
 in
 {
   options.mySystem.services.llama-cpp = {
@@ -32,7 +63,7 @@ in
       enable = true;
       openFirewall = true;
       package = lib.mkDefault (
-        if isNvidia then pkgs.llama-cpp-cuda else pkgs.llama-cpp-vulkan
+        if isNvidia then pkgs.llama-cpp-cuda else llamaCppVulkan
       );
       settings = {
         host = "0.0.0.0";

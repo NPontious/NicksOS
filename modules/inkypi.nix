@@ -43,6 +43,12 @@ in
   config = lib.mkIf cfg.enable {
     services.inkypi = {
       enable = true;
+      # Work around InkyPi using `format = "other"` instead of `pyproject = false`,
+      # which triggers pythonMetadataCheckHook on current nixpkgs.
+      package = inkypi.packages.${pkgs.stdenv.hostPlatform.system}.default.overridePythonAttrs {
+        pyproject = false;
+        format = null;
+      };
       port = cfg.port;
       settings = cfg.settings;
       extraPlugins = cfg.extraPlugins;

@@ -72,6 +72,8 @@
   };
 
   boot.supportedFilesystems = [ "nfs" ];
+  # Temporary for flashrom SPI dump (remove after dumping BIOS ROM)
+  boot.kernelParams = [ "iomem=relaxed" ];
 
   fileSystems."/mnt/storage" = {
    device = "/dev/disk/by-uuid/1bf904ce-54cf-4bf2-8193-f92266d1655a";

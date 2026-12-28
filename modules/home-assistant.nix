@@ -15,6 +15,16 @@ in
   config = lib.mkIf config.mySystem.services.home-assistant.enable {
     services.home-assistant = {
       enable = true;
+      # Work around aiopyarr test collection failure with pytest-asyncio 0.26.0 / newer pytest
+      package = (pkgs.home-assistant.override {
+        packageOverrides = self: super: {
+          aiopyarr = super.aiopyarr.overridePythonAttrs {
+            doCheck = false;
+          };
+        };
+      }).overrideAttrs (oldAttrs: {
+        doInstallCheck = false;
+      });
       customComponents = [
         fordpass-pkg
       ];
